@@ -1,0 +1,27 @@
+{
+  "csharp_rest": {
+    "port": 5221,
+    "api_type": "csharp",
+    "protocol": "rest"
+  },
+  "csharp_graphql": {
+    "port": 5180,
+    "api_type": "csharp",
+    "protocol": "graphql"
+  },
+  "django_rest": {
+    "port": 8000,
+    "api_type": "django",
+    "protocol": "rest"
+  },
+  "django_graphql": {
+    "port": 8001,
+    "api_type": "django",
+    "protocol": "graphql"
+  },
+  "nodejs_graphql": {
+    "port": 3000,
+    "api_type": "nodejs",
+    "protocol": "graphql"
+  }
+}

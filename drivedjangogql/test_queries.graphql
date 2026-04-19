@@ -1,0 +1,158 @@
+# Authentication
+mutation Login {
+  login(username: "testuser", password: "testpass") {
+    token
+    refreshToken
+    user {
+      id
+      username
+      email
+    }
+  }
+}
+
+mutation Register {
+  register(
+    username: "newuser"
+    email: "newuser@example.com"
+    password: "password123"
+    firstName: "John"
+    lastName: "Doe"
+  ) {
+    token
+    refreshToken
+    user {
+      id
+      username
+      email
+    }
+  }
+}
+
+mutation RefreshToken {
+  refreshToken(refreshToken: "your_refresh_token") {
+    token
+    refreshToken
+    user {
+      id
+      username
+    }
+  }
+}
+
+mutation Logout {
+  logout {
+    success
+  }
+}
+
+# User Profile
+query GetMyProfile {
+  me {
+    id
+    username
+    email
+    profile {
+      phoneNumber
+      address
+      profilePicture
+    }
+  }
+}
+
+mutation UpdateProfile {
+  updateProfile(
+    phoneNumber: "+1234567890"
+    address: "123 Main St"
+  ) {
+    profile {
+      id
+      phoneNumber
+      address
+    }
+  }
+}
+
+mutation DeleteProfile {
+  deleteProfile {
+    success
+  }
+}
+
+mutation DeleteProfilePhoto {
+  deleteProfilePhoto {
+    success
+  }
+}
+
+# Vehicles
+query GetMyVehicles {
+  myVehicles {
+    edges {
+      node {
+        id
+        make
+        model
+        year
+        licensePlate
+        status
+      }
+    }
+  }
+}
+
+query GetAllVehicles {
+  allVehicles {
+    edges {
+      node {
+        id
+        make
+        model
+        year
+        licensePlate
+        owner {
+          username
+        }
+      }
+    }
+  }
+}
+
+mutation CreateVehicle {
+  createVehicle(
+    make: "Toyota"
+    model: "Camry"
+    year: 2020
+    licensePlate: "ABC123"
+  ) {
+    vehicle {
+      id
+      make
+      model
+      year
+      licensePlate
+    }
+  }
+}
+
+mutation UpdateVehicle {
+  updateVehicle(
+    id: "vehicle_id"
+    make: "Honda"
+    model: "Accord"
+    year: 2021
+  ) {
+    vehicle {
+      id
+      make
+      model
+      year
+    }
+  }
+}
+
+mutation DeleteVehicle {
+  deleteVehicle(id: "vehicle_id") {
+    success
+  }
+} 

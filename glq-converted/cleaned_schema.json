@@ -1,0 +1,1466 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "Vehicles API",
+    "version": "v1",
+    "description": "API for managing vehicles",
+    "contact": {
+      "email": "denis@test.com"
+    },
+    "license": {
+      "name": "Fh Aachen License"
+    }
+  },
+  "paths": {
+    "/api/auth/": {
+      "get": {
+        "operationId": "api_auth_retrieve",
+        "tags": [
+          "api"
+        ],
+        "security": [
+          {}
+        ],
+        "responses": {
+          "200": {
+            "description": "No response body"
+          }
+        }
+      }
+    },
+    "/api/auth/google/": {
+      "post": {
+        "operationId": "api_auth_google_create",
+        "tags": [
+          "api"
+        ],
+        "security": [
+          {}
+        ],
+        "responses": {
+          "200": {
+            "description": "No response body"
+          }
+        }
+      }
+    },
+    "/api/auth/login/": {
+      "post": {
+        "operationId": "api_auth_login_create",
+        "description": "Log in with email and password to obtain access and refresh tokens",
+        "tags": [
+          "api"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Login"
+              }
+            },
+            "application/x-www-form-urlencoded": {
+              "schema": {
+                "$ref": "#/components/schemas/Login"
+              }
+            },
+            "multipart/form-data": {
+              "schema": {
+                "$ref": "#/components/schemas/Login"
+              }
+            }
+          },
+          "required": true
+        },
+        "security": [
+          {}
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "access_token": {
+                      "type": "string"
+                    },
+                    "user": {
+                      "type": "object"
+                    }
+                  }
+                }
+              }
+            },
+            "description": ""
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "description": "Invalid credentials"
+                }
+              }
+            },
+            "description": ""
+          }
+        }
+      }
+    },
+    "/api/auth/logout/": {
+      "post": {
+        "operationId": "api_auth_logout_create",
+        "description": "Logout and revoke the refresh token",
+        "tags": [
+          "api"
+        ],
+        "requestBody": {
+          "content": {
+            "type": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": {},
+                "description": "Unspecified request body"
+              }
+            },
+            "required": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": {},
+                "description": "Unspecified request body"
+              }
+            },
+            "properties": {
+              "schema": {}
+            }
+          }
+        },
+        "security": [
+          {}
+        ],
+        "responses": {
+          "205": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "description": "Successfully logged out"
+                }
+              }
+            },
+            "description": ""
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "description": "Invalid token or missing required fields"
+                }
+              }
+            },
+            "description": ""
+          }
+        }
+      }
+    },
+    "/api/auth/refresh-token/": {
+      "post": {
+        "operationId": "api_auth_refresh_token_create",
+        "description": "Refresh access token using a refresh token",
+        "tags": [
+          "api"
+        ],
+        "requestBody": {
+          "content": {
+            "type": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": {},
+                "description": "Unspecified request body"
+              }
+            },
+            "required": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": {},
+                "description": "Unspecified request body"
+              }
+            },
+            "properties": {
+              "schema": {}
+            }
+          }
+        },
+        "security": [
+          {}
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "access_token": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            },
+            "description": ""
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "description": "Invalid or expired refresh token"
+                }
+              }
+            },
+            "description": ""
+          }
+        }
+      }
+    },
+    "/api/auth/register/": {
+      "post": {
+        "operationId": "api_auth_register_create",
+        "description": "Register a new user account",
+        "tags": [
+          "api"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Register"
+              }
+            },
+            "application/x-www-form-urlencoded": {
+              "schema": {
+                "$ref": "#/components/schemas/Register"
+              }
+            },
+            "multipart/form-data": {
+              "schema": {
+                "$ref": "#/components/schemas/Register"
+              }
+            }
+          },
+          "required": true
+        },
+        "security": [
+          {}
+        ],
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/User"
+                }
+              }
+            },
+            "description": ""
+          }
+        }
+      }
+    },
+    "/api/auth/verify-email/{token}/": {
+      "get": {
+        "operationId": "api_auth_verify_email_retrieve",
+        "description": "Verify email with the token received via email",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "token",
+            "schema": {
+              "type": "string"
+            },
+            "required": true
+          }
+        ],
+        "tags": [
+          "api"
+        ],
+        "security": [
+          {}
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "description": "Email verified successfully"
+                }
+              }
+            },
+            "description": ""
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "description": "Invalid token, expired token, or already used token"
+                }
+              }
+            },
+            "description": ""
+          }
+        }
+      }
+    },
+    "/api/events/": {
+      "get": {
+        "operationId": "api_events_list",
+        "description": "API endpoint that allows events to be viewed and edited.\n\nProvides the following endpoints:\n* GET /api/events/ - List all events\n* POST /api/events/ - Create a new event\n* GET /api/events/{id}/ - Get a specific event\n* PUT /api/events/{id}/ - Update an event\n* DELETE /api/events/{id}/ - Delete an event\n* GET /api/events/upcoming/ - List upcoming events for the next 30 days",
+        "parameters": [
+          {
+            "name": "page",
+            "required": false,
+            "in": "query",
+            "description": "A page number within the paginated result set.",
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "tags": [
+          "api"
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PaginatedEventList"
+                }
+              }
+            },
+            "description": ""
+          }
+        }
+      },
+      "post": {
+        "operationId": "api_events_create",
+        "description": "API endpoint that allows events to be viewed and edited.\n\nProvides the following endpoints:\n* GET /api/events/ - List all events\n* POST /api/events/ - Create a new event\n* GET /api/events/{id}/ - Get a specific event\n* PUT /api/events/{id}/ - Update an event\n* DELETE /api/events/{id}/ - Delete an event\n* GET /api/events/upcoming/ - List upcoming events for the next 30 days",
+        "tags": [
+          "api"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Event"
+              }
+            },
+            "application/x-www-form-urlencoded": {
+              "schema": {
+                "$ref": "#/components/schemas/Event"
+              }
+            },
+            "multipart/form-data": {
+              "schema": {
+                "$ref": "#/components/schemas/Event"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Event"
+                }
+              }
+            },
+            "description": ""
+          }
+        }
+      }
+    },
+    "/api/events/{id}/": {
+      "get": {
+        "operationId": "api_events_retrieve",
+        "description": "API endpoint that allows events to be viewed and edited.\n\nProvides the following endpoints:\n* GET /api/events/ - List all events\n* POST /api/events/ - Create a new event\n* GET /api/events/{id}/ - Get a specific event\n* PUT /api/events/{id}/ - Update an event\n* DELETE /api/events/{id}/ - Delete an event\n* GET /api/events/upcoming/ - List upcoming events for the next 30 days",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "schema": {
+              "type": "integer"
+            },
+            "description": "A unique integer value identifying this Event.",
+            "required": true
+          }
+        ],
+        "tags": [
+          "api"
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Event"
+                }
+              }
+            },
+            "description": ""
+          }
+        }
+      },
+      "put": {
+        "operationId": "api_events_update",
+        "description": "API endpoint that allows events to be viewed and edited.\n\nProvides the following endpoints:\n* GET /api/events/ - List all events\n* POST /api/events/ - Create a new event\n* GET /api/events/{id}/ - Get a specific event\n* PUT /api/events/{id}/ - Update an event\n* DELETE /api/events/{id}/ - Delete an event\n* GET /api/events/upcoming/ - List upcoming events for the next 30 days",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "schema": {
+              "type": "integer"
+            },
+            "description": "A unique integer value identifying this Event.",
+            "required": true
+          }
+        ],
+        "tags": [
+          "api"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Event"
+              }
+            },
+            "application/x-www-form-urlencoded": {
+              "schema": {
+                "$ref": "#/components/schemas/Event"
+              }
+            },
+            "multipart/form-data": {
+              "schema": {
+                "$ref": "#/components/schemas/Event"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Event"
+                }
+              }
+            },
+            "description": ""
+          }
+        }
+      },
+      "patch": {
+        "operationId": "api_events_partial_update",
+        "description": "API endpoint that allows events to be viewed and edited.\n\nProvides the following endpoints:\n* GET /api/events/ - List all events\n* POST /api/events/ - Create a new event\n* GET /api/events/{id}/ - Get a specific event\n* PUT /api/events/{id}/ - Update an event\n* DELETE /api/events/{id}/ - Delete an event\n* GET /api/events/upcoming/ - List upcoming events for the next 30 days",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "schema": {
+              "type": "integer"
+            },
+            "description": "A unique integer value identifying this Event.",
+            "required": true
+          }
+        ],
+        "tags": [
+          "api"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PatchedEvent"
+              }
+            },
+            "application/x-www-form-urlencoded": {
+              "schema": {
+                "$ref": "#/components/schemas/PatchedEvent"
+              }
+            },
+            "multipart/form-data": {
+              "schema": {
+                "$ref": "#/components/schemas/PatchedEvent"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Event"
+                }
+              }
+            },
+            "description": ""
+          }
+        }
+      },
+      "delete": {
+        "operationId": "api_events_destroy",
+        "description": "API endpoint that allows events to be viewed and edited.\n\nProvides the following endpoints:\n* GET /api/events/ - List all events\n* POST /api/events/ - Create a new event\n* GET /api/events/{id}/ - Get a specific event\n* PUT /api/events/{id}/ - Update an event\n* DELETE /api/events/{id}/ - Delete an event\n* GET /api/events/upcoming/ - List upcoming events for the next 30 days",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "schema": {
+              "type": "integer"
+            },
+            "description": "A unique integer value identifying this Event.",
+            "required": true
+          }
+        ],
+        "tags": [
+          "api"
+        ],
+        "responses": {
+          "204": {
+            "description": "No response body"
+          }
+        }
+      }
+    },
+    "/api/events/upcoming/": {
+      "get": {
+        "operationId": "api_events_upcoming_retrieve",
+        "description": "Return events scheduled for the next 30 days",
+        "tags": [
+          "api"
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Event"
+                }
+              }
+            },
+            "description": ""
+          }
+        }
+      }
+    },
+    "/api/profile/delete/": {
+      "delete": {
+        "operationId": "api_profile_delete_destroy",
+        "description": "Delete the user's account",
+        "tags": [
+          "api"
+        ],
+        "responses": {
+          "204": {
+            "description": "No response body"
+          }
+        }
+      }
+    },
+    "/api/profile/delete-photo/": {
+      "delete": {
+        "operationId": "api_profile_delete_photo_destroy",
+        "description": "Delete the user's profile photo",
+        "tags": [
+          "api"
+        ],
+        "responses": {
+          "204": {
+            "description": "No response body"
+          }
+        }
+      }
+    },
+    "/api/profile/me/": {
+      "get": {
+        "operationId": "api_profile_me_retrieve",
+        "description": "Get the current user's profile",
+        "tags": [
+          "api"
+        ],
+        "responses": {
+          "200": {
+            "description": "No response body"
+          }
+        }
+      }
+    },
+    "/api/profile/update/": {
+      "put": {
+        "operationId": "api_profile_update_update",
+        "description": "Update the entire profile",
+        "tags": [
+          "api"
+        ],
+        "responses": {
+          "200": {
+            "description": "No response body"
+          }
+        }
+      },
+      "patch": {
+        "operationId": "api_profile_update_partial_update",
+        "description": "Partially update the profile",
+        "tags": [
+          "api"
+        ],
+        "responses": {
+          "200": {
+            "description": "No response body"
+          }
+        }
+      }
+    },
+    "/api/schema/": {
+      "get": {
+        "operationId": "api_schema_retrieve",
+        "description": "OpenApi3 schema for this API. Format can be selected via content negotiation.\n\n- YAML: application/vnd.oai.openapi\n- JSON: application/vnd.oai.openapi+json",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "format",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "json",
+                "yaml"
+              ]
+            }
+          },
+          {
+            "in": "query",
+            "name": "lang",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "af",
+                "ar",
+                "ar-dz",
+                "ast",
+                "az",
+                "be",
+                "bg",
+                "bn",
+                "br",
+                "bs",
+                "ca",
+                "ckb",
+                "cs",
+                "cy",
+                "da",
+                "de",
+                "dsb",
+                "el",
+                "en",
+                "en-au",
+                "en-gb",
+                "eo",
+                "es",
+                "es-ar",
+                "es-co",
+                "es-mx",
+                "es-ni",
+                "es-ve",
+                "et",
+                "eu",
+                "fa",
+                "fi",
+                "fr",
+                "fy",
+                "ga",
+                "gd",
+                "gl",
+                "he",
+                "hi",
+                "hr",
+                "hsb",
+                "hu",
+                "hy",
+                "ia",
+                "id",
+                "ig",
+                "io",
+                "is",
+                "it",
+                "ja",
+                "ka",
+                "kab",
+                "kk",
+                "km",
+                "kn",
+                "ko",
+                "ky",
+                "lb",
+                "lt",
+                "lv",
+                "mk",
+                "ml",
+                "mn",
+                "mr",
+                "ms",
+                "my",
+                "nb",
+                "ne",
+                "nl",
+                "nn",
+                "os",
+                "pa",
+                "pl",
+                "pt",
+                "pt-br",
+                "ro",
+                "ru",
+                "sk",
+                "sl",
+                "sq",
+                "sr",
+                "sr-latn",
+                "sv",
+                "sw",
+                "ta",
+                "te",
+                "tg",
+                "th",
+                "tk",
+                "tr",
+                "tt",
+                "udm",
+                "ug",
+                "uk",
+                "ur",
+                "uz",
+                "vi",
+                "zh-hans",
+                "zh-hant"
+              ]
+            }
+          }
+        ],
+        "tags": [
+          "api"
+        ],
+        "security": [
+          {}
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/vnd.oai.openapi": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": {}
+                }
+              },
+              "application/yaml": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": {}
+                }
+              },
+              "application/vnd.oai.openapi+json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": {}
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": {}
+                }
+              }
+            },
+            "description": ""
+          }
+        }
+      }
+    },
+    "/api/vehicles/": {
+      "get": {
+        "operationId": "api_vehicles_list",
+        "description": "API endpoint that allows vehicles to be viewed and edited.",
+        "parameters": [
+          {
+            "name": "page",
+            "required": false,
+            "in": "query",
+            "description": "A page number within the paginated result set.",
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "tags": [
+          "api"
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PaginatedVehicleList"
+                }
+              }
+            },
+            "description": ""
+          }
+        }
+      },
+      "post": {
+        "operationId": "api_vehicles_create",
+        "description": "API endpoint that allows vehicles to be viewed and edited.",
+        "tags": [
+          "api"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Vehicle"
+              }
+            },
+            "application/x-www-form-urlencoded": {
+              "schema": {
+                "$ref": "#/components/schemas/Vehicle"
+              }
+            },
+            "multipart/form-data": {
+              "schema": {
+                "$ref": "#/components/schemas/Vehicle"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Vehicle"
+                }
+              }
+            },
+            "description": ""
+          }
+        }
+      }
+    },
+    "/api/vehicles/{id}/": {
+      "get": {
+        "operationId": "api_vehicles_retrieve",
+        "description": "API endpoint that allows vehicles to be viewed and edited.",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "schema": {
+              "type": "integer"
+            },
+            "description": "A unique integer value identifying this vehicle.",
+            "required": true
+          }
+        ],
+        "tags": [
+          "api"
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Vehicle"
+                }
+              }
+            },
+            "description": ""
+          }
+        }
+      },
+      "put": {
+        "operationId": "api_vehicles_update",
+        "description": "API endpoint that allows vehicles to be viewed and edited.",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "schema": {
+              "type": "integer"
+            },
+            "description": "A unique integer value identifying this vehicle.",
+            "required": true
+          }
+        ],
+        "tags": [
+          "api"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Vehicle"
+              }
+            },
+            "application/x-www-form-urlencoded": {
+              "schema": {
+                "$ref": "#/components/schemas/Vehicle"
+              }
+            },
+            "multipart/form-data": {
+              "schema": {
+                "$ref": "#/components/schemas/Vehicle"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Vehicle"
+                }
+              }
+            },
+            "description": ""
+          }
+        }
+      },
+      "patch": {
+        "operationId": "api_vehicles_partial_update",
+        "description": "API endpoint that allows vehicles to be viewed and edited.",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "schema": {
+              "type": "integer"
+            },
+            "description": "A unique integer value identifying this vehicle.",
+            "required": true
+          }
+        ],
+        "tags": [
+          "api"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PatchedVehicle"
+              }
+            },
+            "application/x-www-form-urlencoded": {
+              "schema": {
+                "$ref": "#/components/schemas/PatchedVehicle"
+              }
+            },
+            "multipart/form-data": {
+              "schema": {
+                "$ref": "#/components/schemas/PatchedVehicle"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Vehicle"
+                }
+              }
+            },
+            "description": ""
+          }
+        }
+      },
+      "delete": {
+        "operationId": "api_vehicles_destroy",
+        "description": "API endpoint that allows vehicles to be viewed and edited.",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "schema": {
+              "type": "integer"
+            },
+            "description": "A unique integer value identifying this vehicle.",
+            "required": true
+          }
+        ],
+        "tags": [
+          "api"
+        ],
+        "responses": {
+          "204": {
+            "description": "No response body"
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "Event": {
+        "type": "object",
+        "description": "Serializer for Event model.",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "readOnly": true
+          },
+          "title": {
+            "type": "string",
+            "maxLength": 255
+          },
+          "description": {
+            "type": "string",
+            "nullable": true
+          },
+          "start_date": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "end_date": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          },
+          "location": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 255
+          },
+          "user_id": {
+            "type": "integer",
+            "readOnly": true
+          },
+          "is_public": {
+            "type": "boolean",
+            "title": "Public Event"
+          },
+          "reminder_minutes": {
+            "type": "integer",
+            "maximum": 2147483647,
+            "minimum": -2147483648,
+            "nullable": true,
+            "title": "Reminder (minutes)"
+          },
+          "color": {
+            "type": "string",
+            "nullable": true,
+            "title": "Event Color",
+            "maxLength": 20
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time",
+            "readOnly": true
+          },
+          "updated_at": {
+            "type": "string",
+            "format": "date-time",
+            "readOnly": true
+          }
+        },
+        "required": [
+          "created_at",
+          "id",
+          "start_date",
+          "title",
+          "updated_at",
+          "user_id"
+        ]
+      },
+      "Login": {
+        "type": "object",
+        "properties": {
+          "email": {
+            "type": "string",
+            "format": "email"
+          },
+          "password": {
+            "type": "string",
+            "writeOnly": true
+          }
+        },
+        "required": [
+          "device_id",
+          "email",
+          "password"
+        ]
+      },
+      "PaginatedEventList": {
+        "type": "object",
+        "properties": {
+          "count": {
+            "type": "integer",
+            "example": 123
+          },
+          "next": {
+            "type": "string",
+            "nullable": true,
+            "format": "uri",
+            "example": "http://api.example.org/accounts/?page=4"
+          },
+          "previous": {
+            "type": "string",
+            "nullable": true,
+            "format": "uri",
+            "example": "http://api.example.org/accounts/?page=2"
+          },
+          "results": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Event"
+            }
+          }
+        }
+      },
+      "PaginatedVehicleList": {
+        "type": "object",
+        "properties": {
+          "count": {
+            "type": "integer",
+            "example": 123
+          },
+          "next": {
+            "type": "string",
+            "nullable": true,
+            "format": "uri",
+            "example": "http://api.example.org/accounts/?page=4"
+          },
+          "previous": {
+            "type": "string",
+            "nullable": true,
+            "format": "uri",
+            "example": "http://api.example.org/accounts/?page=2"
+          },
+          "results": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Vehicle"
+            }
+          }
+        }
+      },
+      "PatchedEvent": {
+        "type": "object",
+        "description": "Serializer for Event model.",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "readOnly": true
+          },
+          "title": {
+            "type": "string",
+            "maxLength": 255
+          },
+          "description": {
+            "type": "string",
+            "nullable": true
+          },
+          "start_date": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "end_date": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          },
+          "location": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 255
+          },
+          "user_id": {
+            "type": "integer",
+            "readOnly": true
+          },
+          "is_public": {
+            "type": "boolean",
+            "title": "Public Event"
+          },
+          "reminder_minutes": {
+            "type": "integer",
+            "maximum": 2147483647,
+            "minimum": -2147483648,
+            "nullable": true,
+            "title": "Reminder (minutes)"
+          },
+          "color": {
+            "type": "string",
+            "nullable": true,
+            "title": "Event Color",
+            "maxLength": 20
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time",
+            "readOnly": true
+          },
+          "updated_at": {
+            "type": "string",
+            "format": "date-time",
+            "readOnly": true
+          }
+        }
+      },
+      "PatchedVehicle": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "readOnly": true
+          },
+          "make": {
+            "type": "string",
+            "maxLength": 100
+          },
+          "model": {
+            "type": "string",
+            "maxLength": 100
+          },
+          "year": {
+            "type": "integer",
+            "maximum": 2147483647,
+            "minimum": 0
+          },
+          "registration_number": {
+            "type": "string",
+            "maxLength": 20
+          },
+          "vin": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 20
+          },
+          "image": {
+            "type": "string",
+            "format": "uri",
+            "writeOnly": true
+          },
+          "image_url": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 255
+          },
+          "user_details": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/User"
+              }
+            ],
+            "readOnly": true
+          }
+        }
+      },
+      "Register": {
+        "type": "object",
+        "properties": {
+          "email": {
+            "type": "string",
+            "format": "email"
+          },
+          "password": {
+            "type": "string",
+            "writeOnly": true,
+            "minLength": 6
+          },
+          "first_name": {
+            "type": "string",
+            "maxLength": 100
+          },
+          "last_name": {
+            "type": "string",
+            "maxLength": 100
+          },
+          "is_terms_accepted": {
+            "type": "boolean",
+            "default": true
+          },
+          "username": {
+            "type": "string",
+            "format": "email"
+          },
+          "country": {
+            "type": "string",
+            "maxLength": 100
+          },
+          "language": {
+            "type": "string",
+            "maxLength": 50
+          },
+          "phone_number": {
+            "type": "string",
+            "maxLength": 30
+          }
+        },
+        "required": [
+          "email",
+          "password"
+        ]
+      },
+      "User": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "readOnly": true
+          },
+          "email": {
+            "type": "string",
+            "maxLength": 255
+          },
+          "first_name": {
+            "type": "string",
+            "readOnly": true
+          },
+          "last_name": {
+            "type": "string",
+            "readOnly": true
+          },
+          "name": {
+            "type": "string",
+            "maxLength": 100
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time",
+            "readOnly": true
+          },
+          "is_email_verified": {
+            "type": "string",
+            "readOnly": true
+          },
+          "is_terms_accepted": {
+            "type": "string",
+            "readOnly": true
+          },
+          "profile": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/UserProfile"
+              }
+            ],
+            "readOnly": true
+          }
+        },
+        "required": [
+          "created_at",
+          "email",
+          "first_name",
+          "id",
+          "is_email_verified",
+          "is_terms_accepted",
+          "last_name",
+          "name",
+          "profile"
+        ]
+      },
+      "UserProfile": {
+        "type": "object",
+        "properties": {
+          "phone_number": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 30
+          },
+          "country": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 100
+          },
+          "language": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 50
+          },
+          "registration_completed": {
+            "type": "boolean"
+          },
+          "photo_url": {
+            "type": "string",
+            "readOnly": true,
+            "nullable": true
+          }
+        },
+        "required": [
+          "photo_url"
+        ]
+      },
+      "Vehicle": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "readOnly": true
+          },
+          "make": {
+            "type": "string",
+            "maxLength": 100
+          },
+          "model": {
+            "type": "string",
+            "maxLength": 100
+          },
+          "year": {
+            "type": "integer",
+            "maximum": 2147483647,
+            "minimum": 0
+          },
+          "registration_number": {
+            "type": "string",
+            "maxLength": 20
+          },
+          "vin": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 20
+          },
+          "image": {
+            "type": "string",
+            "format": "uri",
+            "writeOnly": true
+          },
+          "image_url": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 255
+          },
+          "user_details": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/User"
+              }
+            ],
+            "readOnly": true
+          }
+        },
+        "required": [
+          "id",
+          "make",
+          "model",
+          "registration_number",
+          "user_details",
+          "year"
+        ]
+      }
+    }
+  }
+}

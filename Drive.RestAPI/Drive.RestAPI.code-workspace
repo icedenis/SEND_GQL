@@ -1,0 +1,20 @@
+{
+	"folders": [
+		{
+			"path": "."
+		},
+		{
+			"path": "../tap-to-drive-be-main"
+		},
+		{
+			"path": "../glq-converted"
+		},
+		{
+			"path": "../drivedjangogql"
+		},
+		{
+			"path": "../CommanderGQL"
+		}
+	],
+	"settings": {}
+}

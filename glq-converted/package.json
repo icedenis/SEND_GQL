@@ -1,0 +1,15 @@
+{
+  "name": "glq-converted",
+  "version": "1.0.0",
+  "description": "GraphQL conversion for Django REST API",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js"
+  },
+  "dependencies": {
+    "openapi-to-graphql-cli": "^3.0.7",
+    "express": "^4.18.2",
+    "express-graphql": "^0.12.0",
+    "graphql": "^16.0.0"
+  }
+}
